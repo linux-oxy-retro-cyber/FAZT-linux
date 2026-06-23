@@ -1,21 +1,27 @@
-# FAZT-linux
+#Fazt-server
 
-# FAZT Enterprise Linux Server v1.0 (X86_64) - Official Release
+Uma distribuição Linux minimalista, baseada em Fedora, otimizada para performance máxima.
+O que é?
 
-Temos o orgulho de anunciar o lançamento oficial do **FAZT Enterprise Linux Server v1.0**, um sistema operacional minimalista, modular e de alta performance baseado na arquitetura estável do Fedora Core, projetado especificamente para rodar de forma persistente e ultra-veloz diretamente na memória RAM (Pure RAM Boot).
+O Fazt-server é um projeto de sistema operacional customizado, construído sobre a fundação robusta do Fedora. Diferente de outras distros que vêm carregadas de softwares inúteis ("bloatware"), o Fazt-server foca em entregar apenas o essencial para quem precisa de um ambiente de servidor estável com uma interface gráfica leve e ágil.
+O que foi adicionado (Changelog Técnico)
 
-O projeto nasceu da necessidade de um ambiente de servidor limpo, herdando a robustez dos binários modernos do ecossistema Red Hat, porém eliminando todo o overhead e dependências desnecessárias de discos rígidos tradicionais durante o runtime.
+Diferente da versão anterior, esta versão focou em otimização de baixo nível:
 
-## 🚀 Funcionalidades Principais
+    Base: Fedora Linux (versão customizada via Image Builder).
 
-* **Pure RAM Boot Architecture:** O sistema de arquivos inteiro é empacotado em uma imagem de inicialização customizada (`initrd.img`). O controle de boot é gerenciado por um inicializador nativo escrito e compilado em C (`/init`), garantindo montagem limpa dos sistemas virtuais (`/proc`, `/sys`, `/dev`) e tempos de boot quase instantâneos.
-* **Kit de Desenvolvimento Embarcado:** Pronto para compilação em ambiente isolado, incluindo ferramentas essenciais como `make`, `tar`, `gzip`, `bzip2`, `xz` e `patch`.
-* **Pronto para Infraestrutura:** Equipado com utilitários fundamentais de análise, monitoramento e gerenciamento de rede/processos (`ip`, `ss`, `ps`, `top`, `curl`).
-* **Visual Identity & Dashboards:** Tela de boas-vindas corporativa estilizada no `/etc/profile` integrada nativamente com o utilitário de hardware `fastfetch` na inicialização do Shell.
+    Ambiente Gráfico: XFCE, escolhido pela sua extrema leveza e estabilidade, garantindo que o sistema consuma o mínimo possível de RAM e CPU.
 
-## 💿 Como Testar (Emulação via QEMU)
+    Kernel Tweaks: Aplicação de argumentos de kernel focados em performance (mitigations=off) para reduzir latência e overhead de processamento.
 
-Para rodar a ISO estável diretamente em ambiente emulado com aceleração de hardware, execute o comando abaixo no seu terminal Host:
+    Remoção de Bloat: Exclusão de pacotes desnecessários de sistema e serviços de telemetria, mantendo apenas o necessário para operações de servidor e desenvolvimento.
 
-```bash
-qemu-system-x86_64 -m 2G -enable-kvm -cdrom fazt-server.iso -boot d
+    Foco no Desenvolvedor: Pré-configurado para facilitar a compilação de kernels, automação via scripts e gerenciamento remoto.
+
+Por que usar?
+
+    Leveza: Ideal para notebooks mais antigos (como o meu Dell Inspiron 3442) e servidores que precisam de rapidez.
+
+    Customizável: Você controla cada pacote que entra no sistema.
+
+    Estabilidade Fedora: Toda a segurança e as atualizações de pacotes do ecossistema Fedora, mas com o seu toque pessoal.
